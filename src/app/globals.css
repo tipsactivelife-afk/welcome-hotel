@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@theme {
+  --color-obsidian:#0E0C0A; --color-espresso:#1C1612; --color-teak:#3A2A1E;
+  --color-gold:#C9A66B; --color-gold-light:#E8D3A6; --color-ivory:#F5EFE3;
+  --color-sandstone:#D9CBB3; --color-sangam:#4B5A63; --color-emerald:#0F5B46;
+  --font-display:"Cormorant Garamond",serif; --font-sans:"Plus Jakarta Sans",sans-serif;
+  --ease-lux:cubic-bezier(.22,1,.36,1);
+}
+html{background:var(--color-obsidian);color:var(--color-ivory);font-family:var(--font-sans)}
+.display{font-family:var(--font-display);font-size:clamp(2.75rem,7vw,6.5rem);line-height:1.02;letter-spacing:-.02em}
+.h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);line-height:1.1}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--color-gold)}
+.glass{background:rgba(28,22,18,.55);backdrop-filter:blur(18px);border:1px solid rgba(201,166,107,.25)}
+.btn-gold{background:linear-gradient(135deg,#E8D3A6,#C9A66B 50%,#9C7A41);color:var(--color-obsidian);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
