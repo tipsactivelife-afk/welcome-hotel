@@ -1,0 +1,1 @@
+{"name":"welcome-hotel","scripts":{"start":"node server.js"},"engines":{"node":">=20.12"},"dependencies":{"nodemailer":"7.0.6"}}
