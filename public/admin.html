@@ -1,1 +1,31 @@
-
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hotel Admin</title>
+<style>body{margin:0;background:#0E0C0A;color:#F5EFE3;font:15px system-ui;padding:20px}button,input,select,textarea{font:inherit;padding:9px;border-radius:8px;border:1px solid #6b5736;background:#1C1612;color:inherit}button{cursor:pointer}.g{background:#C9A66B;color:#0E0C0A}nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.c{background:#1C1612;border:1px solid #3A2A1E;border-radius:12px;padding:14px;margin:10px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}label{display:grid;gap:4px;color:#C9A66B;font-size:12px}a{color:#E8D3A6}</style>
+<h2>Hotel Admin</h2><div id="app"></div>
+<script>
+const F={rooms:{n:'Name',c:'Category',p:'Price ₹',sz:'Size sq ft',g:'Max guests',bed:'Bed',a:'Amenities (comma separated)',d:'Description',img:'Image',on:'Visible'},dining:{k:'Venue',t:'Timings',d:'Description',img:'Image'},banquets:{n:'Venue',th:'Theatre',cl:'Classroom',cu:'Cluster',re:'Reception'},offers:{t:'Title',d:'Description',code:'Promo code',on:'Visible'},gallery:{t:'Caption',c:'Category',img:'Image'},reviews:{n:'Guest',city:'City',q:'Review',on:'Visible'},settings:{phone:'Phone (shown)',tel:'Phone (dial)',wa:'WhatsApp number',msg:'WhatsApp message',head:'Hero headline'}};
+const NUM=['p','sz','g','th','cl','cu','re'],ST=['Pending','Confirmed','Checked-In','Cancelled'];
+let T=sessionStorage.t,D,tab='bookings',q='';
+const app=document.getElementById('app'),h=v=>String(v??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+async function api(u,m='GET',b){const r=await fetch('/api/'+u,{method:m,headers:{Authorization:T||''},body:b&&JSON.stringify(b)}),j=await r.json();if(!r.ok){if(r.status==401&&u!='login'){T='';login()}throw Error(j.error)}return j}
+function login(){app.innerHTML='<form onsubmit="go(event)"><input type="password" id="pw" placeholder="Password" required> <button class="g">Log in</button></form>'}
+async function go(e){e.preventDefault();try{T=sessionStorage.t=(await api('login','POST',{password:pw.value})).token;load()}catch(x){alert(x.message)}}
+async function load(){D=await api('data');draw()}
+function field(k,v,i){const a=`onchange="set(${i},'${k}',this)"`;
+if(k=='on')return `<input type="checkbox" ${a} ${v?'checked':''}>`;
+if(k=='c')return `<select ${a}>${(tab=='rooms'?['Deluxe','Executive Club','Suite']:['Architecture','Suites','Dining','Events','Heritage']).map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
+if(['d','q','a','msg'].includes(k))return `<textarea rows="3" ${a}>${h(v)}</textarea>`;
+return `<input ${NUM.includes(k)?'type="number" min="0"':''} value="${h(v)}" ${a}>`+(k=='img'?`<input type="file" accept="image/*" onchange="up(${i},this)">`:'')}
+function draw(){const B=D.bookings,open=B.filter(b=>b.status=='Pending').length;
+let out=`<nav>${['bookings',...Object.keys(F)].map(t=>`<button class="${t==tab?'g':''}" onclick="tab='${t}';load()">${t}</button>`).join('')}<a href="/">View site</a></nav>`;
+if(tab=='bookings'){out+=`<p>${B.length} total, ${open} pending</p><input placeholder="Search name, phone, ref" value="${h(q)}" onchange="q=this.value;draw()"> <button onclick="csv()">Download CSV</button>`+B.map((b,i)=>[b,i]).filter(([b])=>(b.name+b.phone+b.ref+b.email).toLowerCase().includes(q.toLowerCase())).map(([b,i])=>`<div class="c"><div><b>${h(b.ref)}</b> · ${h(b.kind)}<br>${new Date(b.at).toLocaleString('en-IN')}</div><div>${h(b.name)}<br><a href="tel:${h(b.phone)}">${h(b.phone)}</a><br>${h(b.email)}</div><div>${h(b.room)} ${h(b.checkin)} ${b.checkout?'to '+h(b.checkout):''}<br>${h(b.notes)}</div><div><select onchange="D.bookings[${i}].status=this.value;put()">${ST.map(s=>`<option ${s==b.status?'selected':''}>${s}</option>`).join('')}</select> <button onclick="del(${i})">Delete</button></div></div>`).join('')}
+else{const L=tab=='settings'?[D.settings]:D[tab];out+=L.map((r,i)=>`<div class="c">${Object.entries(F[tab]).map(([k,l])=>`<label>${l}${field(k,r[k],i)}</label>`).join('')}${tab=='settings'?'':`<button onclick="del(${i})">Delete</button>`}</div>`).join('')+(tab=='settings'?'':'<button class="g" onclick="add()">Add new</button>')}
+app.innerHTML=out}
+const put=()=>api('data','PUT',{key:tab,value:D[tab]}).catch(e=>alert(e.message));
+const row=i=>tab=='settings'?D.settings:D[tab][i];
+function set(i,k,e){row(i)[k]=k=='on'?+e.checked:NUM.includes(k)?+e.value:e.value;put()}
+function add(){const r=Object.fromEntries(Object.keys(F[tab]).map(k=>[k,NUM.includes(k)?0:k=='on'?1:k=='c'?(tab=='rooms'?'Deluxe':'Suites'):'']));D[tab].push(r);put().then(draw)}
+function del(i){if(confirm('Delete this entry?')){D[tab].splice(i,1);put().then(draw)}}
+function up(i,e){const f=new FileReader();f.onload=async()=>{try{row(i).img=(await api('upload','POST',{data:f.result})).url;await put();draw()}catch(x){alert(x.message)}};f.readAsDataURL(e.files[0])}
+function csv(){const k=['ref','at','kind','status','name','phone','email','room','checkin','checkout','guests','notes'],c=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[k,...D.bookings.map(b=>k.map(x=>b[x]))].map(r=>r.map(c).join()).join('\n')]));a.download='bookings.csv';a.click()}
+T?load():login();
+</script>
