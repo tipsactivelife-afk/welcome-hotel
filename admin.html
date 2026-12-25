@@ -4,7 +4,7 @@
 <script src="data.js"></script>
 <script src="config.js"></script>
 <script>
-const F={rooms:{n:'Name',c:'Category',p:'Price ₹',sz:'Size sq ft',g:'Max guests',bed:'Bed',a:'Amenities (comma separated)',d:'Description',img:'Image',on:'Visible'},dining:{k:'Venue',t:'Timings',d:'Description',img:'Image'},banquets:{n:'Venue',th:'Theatre',cl:'Classroom',cu:'Cluster',re:'Reception'},offers:{t:'Title',d:'Description',code:'Promo code',on:'Visible'},gallery:{t:'Caption',c:'Category',img:'Image'},reviews:{n:'Guest',city:'City',q:'Review',on:'Visible'},settings:{phone:'Phone (shown)',tel:'Phone (dial)',wa:'WhatsApp number',msg:'WhatsApp message',head:'Hero headline'}};
+const F={rooms:{n:'Name',c:'Category',p:'Price ₹',sz:'Size sq ft',g:'Max guests',bed:'Bed',a:'Amenities (comma separated)',d:'Description',img:'Image',on:'Visible'},dining:{k:'Venue',t:'Timings',d:'Description',img:'Image'},banquets:{n:'Venue',th:'Theatre',cl:'Classroom',cu:'Cluster',re:'Reception'},offers:{t:'Title',d:'Description',code:'Promo code',on:'Visible'},gallery:{t:'Caption',c:'Category',img:'Image'},reviews:{n:'Guest',city:'City',q:'Review',on:'Visible'},settings:{phone:'Phone (shown)',tel:'Phone (dial)',wa:'WhatsApp number',msg:'WhatsApp message',head:'Hero headline',address:'Address',map:'Google Maps link'}};
 const NUM=['p','sz','g','th','cl','cu','re'],ST=['Pending','Confirmed','Checked-In','Cancelled'];
 let T=sessionStorage.t,D,tab='bookings',q='';
 const app=document.getElementById('app'),h=v=>String(v??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
@@ -21,7 +21,7 @@ const refs=b.value.map(x=>x.ref);for(const r of known.filter(r=>!refs.includes(r
 known=refs;if(refs.length)await save('bookings',b.value.map(({ref,at,...data})=>({ref,data})));return}
 let c=await sb('/rest/v1/content?select=key,value');
 if(!c.length){const {bookings,...d}=window.DATA;c=Object.entries(d).map(([key,value])=>({key,value}));await save('content',c)}
-const B=(await sb('/rest/v1/bookings?select=*&order=created.desc&limit=1000')).map(r=>({...r.data,ref:r.ref,at:r.created}));known=B.map(x=>x.ref);
+const B=(await sb('/rest/v1/bookings?select=*&order=created.desc&limit=1000')).map(r=>({...r.data,ref:r.ref,at:r.created}));known=B.map(x=>x.ref);const st=c.find(r=>r.key=='settings');st.value={address:'16, Tashkent Marg, Agnipath Colony, Civil Lines, Prayagraj, Uttar Pradesh – 211001, India',map:'https://maps.app.goo.gl/Vgjcweherm85q41PA?g_st=awb',...st.value};
 return{...Object.fromEntries(c.map(r=>[r.key,r.value])),bookings:B}}
 function login(){app.innerHTML=SB.url&&SB.key?'<p>'+EMAIL+'</p><form onsubmit="go(event)"><input type="password" id="pw" placeholder="Password" required> <button class="g">Log in</button></form>':'<p>config.js mein Supabase URL aur key daalein.</p>'}
 async function go(e){e.preventDefault();try{T=sessionStorage.t=(await api('login','POST',{password:pw.value})).token;load()}catch(x){alert(x.message)}}
@@ -29,7 +29,7 @@ async function load(){D=await api('data');draw()}
 function field(k,v,i){const a=`onchange="set(${i},'${k}',this)"`;
 if(k=='on')return `<input type="checkbox" ${a} ${v?'checked':''}>`;
 if(k=='c')return `<select ${a}>${(tab=='rooms'?['Deluxe','Executive Club','Suite']:['Architecture','Suites','Dining','Events','Heritage']).map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
-if(['d','q','a','msg'].includes(k))return `<textarea rows="3" ${a}>${h(v)}</textarea>`;
+if(['d','q','a','msg','address'].includes(k))return `<textarea rows="3" ${a}>${h(v)}</textarea>`;
 return `<input ${NUM.includes(k)?'type="number" min="0"':''} value="${h(v)}" ${a}>`+(k=='img'?`<input type="file" accept="image/*" onchange="up(${i},this)">`:'')}
 function draw(){const B=D.bookings,open=B.filter(b=>b.status=='Pending').length;
 let out=`<nav>${['bookings',...Object.keys(F)].map(t=>`<button class="${t==tab?'g':''}" onclick="tab='${t}';load()">${t}</button>`).join('')}<a href="/">View site</a></nav>`;
