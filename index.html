@@ -12,6 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Welcomhotel Prayagraj, Civil Lines | Rooms, Dining & Weddings"><meta property="og:description" content="Stay in Civil Lines, Prayagraj. Rooms and suites, dining, banquet and wedding venues. Send a booking inquiry online or call +91 7500294795."><meta property="og:url" content="https://welcome-hotel-eight.vercel.app/"><meta property="og:image" content="https://welcome-hotel-eight.vercel.app/images/facade-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hotel", "name": "Welcomhotel Prayagraj", "url": "https://welcome-hotel-eight.vercel.app/", "image": "https://welcome-hotel-eight.vercel.app/images/facade-hero.jpg", "telephone": "+917500294795", "email": "welcomehotel002@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "16, Tashkent Marg, Agnipath Colony, Civil Lines", "addressLocality": "Prayagraj", "addressRegion": "Uttar Pradesh", "postalCode": "211001", "addressCountry": "IN"}, "hasMap": "https://maps.app.goo.gl/Vgjcweherm85q41PA"}</script>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0E0C0A"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--ob:#0E0C0A;--es:#1C1612;--teak:#3A2A1E;--gold:#C9A66B;--gl:#E8D3A6;--iv:#F5EFE3;--sand:#D9CBB3;--sl:#4B5A63;--em:#0F5B46;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--ob)}
@@ -216,4 +217,14 @@ cam.position.x+=(mx*1.2-cam.position.x)*.04;cam.position.y+=(-my*.8-scrollY*.000
 <script>(function(){for(var p of [['places','destinations'],['wellness','wellness']]){var L=DATA[p[0]];if(!L)continue;document.querySelectorAll('#'+p[1]+' .card').forEach(function(c,i){var x=L[i];if(!x)return;var h=c.querySelector('h3'),t=c.querySelector('p'),a=c.querySelector('.art');if(h&&x.n){h.textContent=x.n;if(a)a.dataset.l=x.n}if(t&&x.d)t.textContent=x.d;if(a&&x.img){a.classList.add('ph');a.style.background='linear-gradient(transparent 55%,#000a),url("'+x.img+'") center/cover'}})}})()</script>
 <style>.art.ph::before{display:none}</style>
 <script>(DATA.photos||[]).forEach(function(x){if(x.img)document.documentElement.style.setProperty('--i-'+x.k,'url("'+x.img+'")')})</script>
+<div id="ins" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1C1612;border:1px solid #C9A66B;border-radius:16px;padding:16px;color:#F5EFE3;box-shadow:0 10px 40px #000a;max-width:420px;margin:auto"><b>Welcomhotel app install karein</b><p id="insm" style="margin:6px 0 12px">Home screen se ek tap mein kholein.</p><button id="insy" class="btn">Install</button> <button id="insn" style="background:none;border:0;color:#E8D3A6;padding:10px">Abhi nahi</button></div>
+<script>(function(){var p,box=document.getElementById('ins'),y=document.getElementById('insy');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,no=false;try{no=sessionStorage.getItem('noins')}catch(e){}
+if(app||no)return;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;box.hidden=false});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)){document.getElementById('insm').textContent='Share button dabayein, phir “Add to Home Screen” chunein.';y.hidden=true;setTimeout(function(){box.hidden=false},3000)}
+y.onclick=function(){box.hidden=true;if(p){p.prompt();p=null}};
+document.getElementById('insn').onclick=function(){box.hidden=true;try{sessionStorage.setItem('noins',1)}catch(e){}};
+addEventListener('appinstalled',function(){box.hidden=true})})()</script>
 </body></html>
