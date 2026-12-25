@@ -215,4 +215,5 @@ cam.position.x+=(mx*1.2-cam.position.x)*.04;cam.position.y+=(-my*.8-scrollY*.000
 </script><script>(function(){var t=DATA.settings||{};if(t.address)document.querySelectorAll('.adr').forEach(function(e){e.textContent=t.address});if(/^https:/.test(t.map||''))document.querySelectorAll('a[href*="maps.app"]').forEach(function(a){a.href=t.map})})()</script>
 <script>(function(){for(var p of [['places','destinations'],['wellness','wellness']]){var L=DATA[p[0]];if(!L)continue;document.querySelectorAll('#'+p[1]+' .card').forEach(function(c,i){var x=L[i];if(!x)return;var h=c.querySelector('h3'),t=c.querySelector('p'),a=c.querySelector('.art');if(h&&x.n){h.textContent=x.n;if(a)a.dataset.l=x.n}if(t&&x.d)t.textContent=x.d;if(a&&x.img){a.classList.add('ph');a.style.background='linear-gradient(transparent 55%,#000a),url("'+x.img+'") center/cover'}})}})()</script>
 <style>.art.ph::before{display:none}</style>
+<script>(DATA.photos||[]).forEach(function(x){if(x.img)document.documentElement.style.setProperty('--i-'+x.k,'url("'+x.img+'")')})</script>
 </body></html>
